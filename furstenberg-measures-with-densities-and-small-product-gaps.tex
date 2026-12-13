@@ -1,0 +1,1021 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{}
+\ifdefined\cref\else
+  \def\crefkindthm{Theorem}
+  \def\crefkindlem{Lemma}
+  \def\crefkindrem{Remark}
+  \def\crefparse#1:#2\relax{\csname crefkind#1\endcsname~\ref{#1:#2}}
+  \newcommand{\cref}[1]{\crefparse#1\relax}
+\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Furstenberg measures with densities and small product gaps}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and
+the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem,
+Israel. Work done while in research partnership with Axia (BRAG Research Partnership).
+\texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct three matrices in $\mathrm{SL}_2(\mathbb R)$ generating
+a free, strongly irreducible and proximal semigroup. Given any
+positive computable sequence, the matrices can be chosen computably
+so that at every sufficiently large length two distinct products
+are closer than the prescribed bound, while the uniform walk has a
+Furstenberg density in $H^{1/8}(\mathbb R)$. We give conditional
+collision and entropy tests that hold simultaneously for a range
+of weights. A second construction gives prescribed finite Sobolev
+regularity uniformly over every binary sequence of choices between
+two lists of maps.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 60B15, 37C45, 28A80, 42B10.
+
+\noindent\textit{Keywords.} Furstenberg measure, random matrix products, absolute continuity, transversality, Sobolev regularity.
+
+\section{Introduction}
+For a finite probability law on $\mathrm{SL}_2(\mathbb R)$, a stationary
+probability $\nu$ on the real projective line satisfies
+$\nu=\sum_i p_i(f_i)_*\nu$, where the $f_i$ are the projective actions
+and $p_i$ the weights. We ask how small the distance between distinct
+products of the same length can be when $\nu$ has a density.
+Given any positive computable sequence $(\epsilon_n)$, we construct
+a free three-generator semigroup with two distinct products at
+distance less than $\epsilon_n$ at every sufficiently large length $n$. The uniform walk has a density in
+$H^{1/8}(\mathbb R)$ in a single affine chart.
+
+Furstenberg measures go back to Furstenberg~\cite{F}. Hochman~\cite{H} studied concentration of cylinders for similarities.
+Hochman and Solomyak~\cite{HS} obtained a dimension formula for
+Furstenberg measures under a Diophantine hypothesis. Kittle~\cite{K}
+gave a sufficient condition for absolute continuity involving the
+splitting rate of the walk. Earlier examples of absolutely continuous Furstenberg measures with finite support were
+constructed by Bourgain~\cite{B}, and further ones by Lequen~\cite{Lq}; for entropy methods on Lie groups see Kittle and
+Kogler~\cite{KK}, and for the analogous question for Bernoulli convolutions Breuillard and Varj\'u~\cite{BV} and
+Varj\'u~\cite{V}. It is shown in~\cite{PSh} that under exponential separation, absolute continuity holds whenever the random walk entropy exceeds twice
+the Lyapunov exponent. A finite exponential bound on the
+closeness of distinct products cannot hold in our examples when we
+prescribe gaps below $\exp(-n^2)$. To retain randomness at the relevant
+scales, we condition on the positions of just one generator. The
+remaining two choices satisfy a transverse crossing estimate even for
+a prescribed sequence of the conditioned positions.
+
+Other precedents include the parameter estimates of Peres and Schlag~\cite{PS} and the constructions for
+similarities of Baker~\cite{Ba} and of B\'ar\'any and K\"aenm\"aki~\cite{BK}.
+Our contribution concerns the coexistence of prescribed gaps,
+freeness and regular stationary measures on the same irreducible
+support. The parameter can be computed and works simultaneously for
+a region of probability vectors. A second construction gives uniform
+bounds for every sequence of choices between two lists of maps.
+We give the estimates and constructions in full.
+
+\subsection{Statements}
+
+Write $I=[0,1]$ and compose words from the outside in, so
+$f_{i_1\cdots i_n}=f_{i_1}\circ\cdots\circ f_{i_n}$.
+We lift an increasing fractional linear map
+$x\mapsto (ax+b)/(cx+d)$ with positive denominator on $I$ to the
+matrix with rows $(a,b),(c,d)$ divided by $\sqrt{ad-bc}$.
+A semigroup is free here if different words give different projective
+maps. Strong irreducibility means there is no nonempty finite invariant
+set of projective points. Proximality means that some product has
+eigenvalues of distinct moduli.
+
+For a sequence of positive numbers $(\epsilon_n)$, the gap
+requirement is that for every sufficiently large $n$ there are
+two different length $n$ products $U,V$ of the lifts with
+\begin{equation}\label{eq:gaps}
+  \max\{\|U-V\|,\ \|U^{-1}V-\mathrm{Id}\|\}<\epsilon_n ,
+\end{equation}
+using the Euclidean operator norm. A real vector is computable if an
+algorithm, given $j$, approximates it to error $2^{-j}$. For sequences
+the algorithm must be uniform in the index. All our choices of
+parameters are effective given such an algorithm for $(\epsilon_n)$.
+There is no assertion about the running time.
+
+For instance, take $\epsilon_n=\exp(-n^2)$. For any left-invariant
+Riemannian distance on the group, the distance between the two products
+is at most $C\exp(-n^2)$, since near the identity a smooth coordinate
+chart bounds distance by a constant times the matrix difference.
+The same holds after projection to $\mathrm{PSL}_2(\mathbb R)$.
+Thus even along a subsequence no exponential lower bound on the
+minimum distance of distinct products is possible.
+
+\begin{theorem}\label{thm:three}
+Given any computable positive sequence $(\epsilon_n)$, there are
+computable $r\in(0.63,0.64)$ and $s\in(0.99,1)$ for which the following
+holds for almost every $t\in(0.63,0.64)$ and for computable $t$
+in every open subinterval. The maps
+\begin{equation}\label{eq:three}
+ f_0(x)=rx,\qquad f_1(x)=1-t+tx,\qquad
+ f_2(x)=\frac{sx}{1+x/100}
+\end{equation}
+generate a free, strongly irreducible and proximal semigroup satisfying
+\eqref{eq:gaps}. For every strictly positive probability vector
+$p=(p_0,p_1,p_2)$ the unique stationary probability is supported on $I$.
+It has an $H^\sigma(\mathbb R)$ density if $\sigma\ge 0$ and
+\begin{equation}\label{eq:three-test}
+ \frac{p_0^2+p_1^2}{(p_0+p_1)\,0.63^{1+2\sigma}}
+ +\frac{p_2}{0.97^{1+2\sigma}}<1.
+\end{equation}
+In particular, $\sigma=1/8$ works for equal weights. The conditional
+entropy criterion of \cref{thm:conditional} also holds for these same
+parameters with classes $\{0,1\}$ and $\{2\}$.
+\end{theorem}
+
+For the next statement take a nonincreasing positive computable
+sequence $(\epsilon_n)$, replacing a given sequence by its running
+minimum if necessary. Choose integers $m_1=4$ and $m_{j+1}\ge 2m_j$
+successively by searching for a certified strict inequality
+\begin{equation}\label{eq:sparse}
+ 4^{m_j+1-m_{j+1}}<\epsilon_{m_j}.
+\end{equation}
+For example, first compute a strictly positive rational lower bound
+on the right. Let $\alpha$ and $\eta$ be the sums of $4^{-m_j}$ over
+odd and even indices $j$, respectively. Both are computable by the
+geometric tail bound and lie in $(0,1/100)$.
+
+For an integer $d\ge3$, put $c_0=0$, $c_1=1/2$ and
+$\mathbf c=(c_2,\ldots,c_{d-1})\in(1/4,1/2)^{d-2}$.
+The first list is $f_{i,0}(x)=c_i+x/4$ for $0\le i<d$.
+The second list agrees with the first except at
+\begin{equation}\label{eq:two-lists}
+ f_{0,1}(x)=\frac{\alpha}{2}+\frac{x}{4},\qquad
+ f_{1,1}(x)=\frac{1+\eta}{2}+\frac{x}{4},\qquad
+ f_{2,1}(x)=c_2+\frac{x}{4+x/200}.
+\end{equation}
+For a fixed binary sequence $e=(e_j)_{j\ge1}$ and a probability
+vector $p$ on the $d$ digits, let $\nu_{e,p}$ be the law of
+$\lim_n f_{i_1,e_1}\circ\cdots\circ f_{i_n,e_n}(0)$ for independent
+digits of common law $p$.
+
+\begin{theorem}\label{thm:lists}
+For almost every $\mathbf c$ and for computable $\mathbf c$ in
+every open subbox, the $d+3$ distinct maps in the two lists generate
+a free, strongly irreducible and proximal semigroup satisfying
+\eqref{eq:gaps}. Simultaneously for all binary sequences $e$ and all
+digit vectors $p$, including vectors with zero entries, $\nu_{e,p}$
+has an $H^\sigma(\mathbb R)$ density whenever
+\begin{equation}\label{eq:lists-test}
+ \sigma\ge0,\qquad \sum_{i=0}^{d-1} p_i^2 < (0.249)^{3/2+2\sigma}.
+\end{equation}
+For fixed $\sigma$ the bounds are uniform in $e$ and locally uniform
+in $p$ in this region. They hold for every mixture over $e$
+independent of the digits. In particular, independent choices of the
+list with common probability in $(0,1)$ of the second list, and
+strictly positive $p$, give the unique stationary measure of the
+corresponding walk.
+\end{theorem}
+
+Uniform digits suffice as soon as $d>(0.249)^{-3/2-2\sigma}$.
+For instance $d=9$ and $\sigma=1/32$ work since
+$9^{16}249^{25}>1000^{25}$. Thus any fixed finite Sobolev order
+can be obtained by increasing $d$. In both theorems one can also
+construct a positive-measure Cantor set of good parameters inside
+any given open box, as described in \cref{lem:select}.
+
+\section{A conditional test for contracting families}
+
+Let $\mathcal A$ be a finite alphabet and $J$ a bounded open box of
+parameters $t$ in Euclidean space. Let $f_{i,t}:I\to I$ be increasing
+fractional linear maps smooth on a neighborhood of $\overline J\times I$
+with
+\begin{equation}\label{eq:der}
+ 0<a\le\lambda_i\le \partial_x f_{i,t}(x)\le\rho<1 .
+\end{equation}
+For an infinite address $\omega$ let $\pi_t(\omega)$ be the limit
+of $f_{\omega|n,t}(y)$, where $\omega|n$ is the prefix of length $n$.
+The images of $I$ are nested with diameters at most $\rho^n$, giving
+existence and independence of $y\in I$. For finite addresses use
+$f_{\omega,t}(y)$ directly, with a common terminal $y$ independent
+of $t$.
+
+Partition $\mathcal A$ into classes. Compare two addresses with
+the same class at each position, both infinite or both of the same
+finite length. If the initial letters differ, write $S$ for the
+difference of their coded values. We assume that for each such pair
+one can choose a parameter coordinate $u$ such that on $J$
+\begin{equation}\label{eq:trans}
+ |S|\le\delta\quad\Longrightarrow\quad
+ |\partial_u S|\ge\gamma
+\end{equation}
+for fixed $\delta,\gamma>0$. A uniform gap greater than $\delta$
+allows any coordinate. This assumption leaves pairs with different
+class sequences unrestricted.
+
+For positive letter probabilities $p_i$ write $q_i=p_i/\sum_{j\sim i}p_j$,
+where $\sim$ denotes membership in the same class. Use $p_w,q_w$
+for products over words. Define
+\begin{align}
+ h(p)&=-\sum_i p_i\log q_i,\nonumber\\
+ L(t,p)&=\inf_{b\ge1}\frac1b
+ \sum_{|w|=b}p_w\log\frac1{\min_{x\in I}\partial_x f_{w,t}(x)}.
+ \label{eq:block}
+\end{align}
+Here $h(p)$ is the entropy of a letter given its class. A strict
+upper bound on $L$ can be witnessed by a single finite block length.
+
+\begin{theorem}\label{thm:conditional}
+Under \eqref{eq:der} and \eqref{eq:trans}, almost every $t$ satisfies
+both conclusions below for every positive probability vector $p$.
+Write $\nu_{t,p}$ for the projection by $\pi_t$ of the Bernoulli law
+with weights $p$.
+\begin{enumerate}
+\item If $\sigma\ge0$ and
+\begin{equation}\label{eq:collision}
+ \sum_i p_i q_i\lambda_i^{-1-2\sigma}<1 ,
+\end{equation}
+then $\nu_{t,p}$ has an $H^\sigma(\mathbb R)$ density.
+\item If $h(p)>L(t,p)$, then $\nu_{t,p}$ has an
+$L^{1+\varepsilon}(\mathbb R)$ density for some $\varepsilon>0$.
+\end{enumerate}
+If $J$ has rational endpoints, the maps are rational functions of
+$(t,x)$ with computable coefficients and nonvanishing denominators
+on the closed rectangle, and the bounds in \eqref{eq:der} and
+\eqref{eq:trans} are supplied as positive rationals, one can compute
+such a $t$ in any rational open subbox. One may simultaneously avoid
+the zeros of any given sequence of nonzero polynomials with uniformly
+computable coefficients and specified finite monomial lists.
+\end{theorem}
+
+The tests use the same parameter for all the indicated weights. We
+will prove the theorem by summing nonnegative continuous functions
+with effective bounds on the integrals of their tails. This last
+feature permits a specific choice of parameter.
+
+\section{A frequency estimate for pairs of addresses}
+
+Use $\widehat\mu(\xi)=\int e^{-ix\xi}\,d\mu(x)$ and define
+\[
+ \mathcal E_T(\mu)=\int_{T\le|\xi|\le 2T}|\widehat\mu(\xi)|^2\,d\xi.
+\]
+For a finite measure and $\sigma\ge0$, finiteness of
+$\sum_{k\ge1}2^{2k\sigma}\mathcal E_{2^k}(\mu)$ implies a density
+in $H^\sigma(\mathbb R)$, the space with squared Fourier weight
+$(1+|\xi|^2)^\sigma$. Indeed the transform is bounded at low
+frequencies. Plancherel inversion gives an $L^2$ function with the
+same transform as the measure, and testing on smooth compactly
+supported functions identifies the two.
+
+Let $G(x)=\max(1-|x|,0)$ and $K_1(x)=G(x)-G(x/2)/2$.
+Write $K_M$ for the $M$-fold convolution of $K_1$ with itself.
+Its support is in $[-2M,2M]$ and
+\[
+ \widehat K_M(\xi)=
+ \left[\left(\frac{\sin(\xi/2)}{\xi/2}\right)^2\sin^2(\xi/2)\right]^M .
+\]
+This transform is integrable, nonnegative and bounded below by a
+positive constant for $1\le|\xi|\le2$. Its zero at the origin gives
+vanishing moments of orders $0,\ldots,M-1$. Thus each successive
+primitive through order $M$, taken from $-\infty$, is supported in
+$[-2M,2M]$, as is also seen by integrating against powers of $x-y$.
+By Fourier inversion, for any finite positive measure,
+\begin{equation}\label{eq:kernel}
+ \mathcal E_T(\mu)\le C_M\iint T K_M(T(x-y))\,d\mu(x)d\mu(y).
+\end{equation}
+
+\begin{lemma}\label{lem:pair}
+Suppose two addresses with identical class sequences first differ
+just after a word $w$ of length $l$. Let $\Delta$ be the difference
+of their coded values. On an open parameter box $B\subseteq J$
+assume $\partial_x f_{w,t}(x)\ge A>0$ for all $x\in I$.
+For $0<\beta\le M$, $T\ge1$ and a $C^M$ function $W$ compactly
+supported in $B$,
+\begin{equation}\label{eq:pair}
+ \left|\int_B W(t)\,T K_M(T\Delta(t))\,dt\right|
+ \le C_M\|W\|_{C^M}(1+l)^M T^{-\beta} A^{-1-\beta}.
+\end{equation}
+Constants may depend on the original family, $J$ and the bounds in
+\eqref{eq:der} and \eqref{eq:trans}. They have computable upper
+bounds under the effective hypotheses of \cref{thm:conditional}.
+\end{lemma}
+
+\begin{proof}
+Remove $w$ and call the two remaining values $X,Y$. Set $S=X-Y$.
+Work along the coordinate $u$ from \eqref{eq:trans}, fixing the other
+coordinates. In this proof primes denote derivatives in $u$. Write
+\[
+ \Delta=DS,\qquad
+ D=\int_0^1 \partial_x f_{w,t}(Y+vS)\,dv\ge A.
+\]
+All tail values have bounded derivatives in $u$ through any prescribed
+order, uniformly in the words. Indeed at order $j\ge1$ the derivative
+of $f_{i,t}(Z)$ is $\partial_x f_{i,t}(Z)Z^{(j)}$ plus terms involving
+only lower derivatives of $Z$. Induction and summing a geometric
+series with ratio $\rho$ prove the bounds. For infinite addresses,
+the bounds one order higher give compactness in $C^j$ along the
+slice, and uniform convergence of the values identifies the limit
+and its derivatives. The bounds also apply to intermediate
+compositions with terminal $Y+vS$ by the same recursion.
+
+The logarithm of the integrand defining $D$ is a sum of $l$
+logarithms of one-step derivatives evaluated at intermediate values.
+Its derivatives of positive order through $M+1$ are bounded by
+$C_M l$. Differentiating the exponential and integrating gives
+\begin{equation}\label{eq:distortion}
+ |D^{(j)}|\le C_M(1+l)^j D,\qquad 1\le j\le M+1 .
+\end{equation}
+Every interior component of $|S|<\delta$ crosses monotonically from
+one boundary value to the other. It has length at least
+$2\delta/(1+\sup|S'|)$. There are at most two other components.
+Hence the length where $|S|\le 2M/(TA)$ is at most $C_M/(TA)$
+by \eqref{eq:trans} when $2M/(TA)<\delta$, and by the length of the
+slice otherwise. This gives the crude bound $C_M\|W\|_\infty/A$.
+
+Now suppose $TA>C_0(1+l)$ for a sufficiently large fixed $C_0$.
+On $|S|\le(2M+1)/(TA)$, the product rule, \eqref{eq:trans} and
+\eqref{eq:distortion} imply
+\[
+ |\Delta'|\ge\gamma D/2,\qquad
+ |\Delta^{(j+1)}|\le C_M(1+l)^j D\quad (0\le j\le M).
+\]
+Indeed the term $D'S$ is at most $\gamma D/2$ in modulus and the
+factor $S$ absorbs a power of $1+l$ in the higher derivatives.
+Differentiating $\Delta'(1/\Delta')=1$ inductively gives
+$|(1/\Delta')^{(j)}|\le C_M(1+l)^j/A$ there.
+Use the successive primitives of $K_M$ to integrate by parts $M$
+times on these intervals. There are no boundary terms, since at a
+cut endpoint $|T\Delta|\ge2M+1$, and $W$ vanishes near the ends of
+the slice. Each step replaces the amplitude $b$ by $(b/\Delta')'$
+up to sign and contributes $T^{-1}$. The final amplitude is bounded by
+$C_M\|W\|_{C^M}(1+l)^M A^{-M}$, since it contains $M$ reciprocal
+factors with $M$ differentiations distributed among them and $W$.
+The remaining primitive is bounded and supported on a set of length
+at most $C_M/(TA)$. Including the initial $T$ gives
+$C_M\|W\|_{C^M}(1+l)^M T^{-M} A^{-1-M}$.
+For smaller $TA$ this follows from the crude bound after increasing
+the constant. Taking the geometric interpolation of the two estimates
+with weights $\beta/M$ and $1-\beta/M$ and integrating over the other
+coordinates proves \eqref{eq:pair}.
+
+For effectivity the derivatives used above are bounded by finite
+differentiations, products and geometric sums. Subdivision with
+rational enclosures bounds denominators away from zero on a compact
+box, since they do not vanish there. The primitive bounds follow from
+the support length and $\|K_M\|_\infty\le
+\|K_1\|_\infty\|K_1\|_1^{M-1}$. These give effective choices for every
+threshold and constant in the proof.
+\end{proof}
+
+\section{Uniform estimates and parameter selection}
+
+We record two elementary facts used to make the parameter independent
+of the probabilities and, later, of an entire sequence of lists.
+
+\begin{lemma}\label{lem:poly}
+Let $P$ be a closed box in $h$ variables, with probability measure
+$\tau_P$ given independently on each interval $[a_0,b_0]$ by
+$(a_0+b_0)/2+((b_0-a_0)/2)\cos\theta$, where $\theta$ is uniform on
+$[0,2\pi]$. For a nonnegative polynomial $F$ of degree at most $m$
+in each coordinate on $P$,
+\[
+ \sup_P F\le (2m+1)^h\int_P F\,d\tau_P .
+\]
+\end{lemma}
+\begin{proof}
+After the substitution each Fourier coefficient is bounded in
+absolute value by the mean, and there are at most $(2m+1)^h$ of them.
+\end{proof}
+
+\begin{lemma}\label{lem:select}
+On a bounded rational open box $J$, consider a countable list of
+series of nonnegative continuous functions. Suppose each series has
+finite integral. Then almost every point makes all series finite.
+Suppose further that the terms have uniformly computable integrals
+on rational subboxes, including $J$ itself, and that computable upper bounds for the
+integral tails tending effectively to zero are given uniformly in
+the list index. In each rational open subbox one can then construct
+a positive-measure Cantor set on which all series are finite, avoiding
+the zero sets of a sequence of polynomials as in
+\cref{thm:conditional}. It is specified by a computable tree of
+rational boxes with a computable bound on diameters tending to zero.
+In particular, a computable point can be selected.
+\end{lemma}
+
+\begin{proof}
+The almost-everywhere conclusion follows by countable intersection.
+Let $V_j$ be the $j$-th sum and compute rational $B_j>1+\int_J V_j$.
+The lower semicontinuous function
+$V=\sum_{j\ge1}2^{-j}V_j/B_j$ has integral at most one. Its integral
+on every rational subbox is computable by the outer geometric bound
+and then the individual tail bounds.
+
+Choose an initial closed rational box $Q$ of positive volume in the
+requested region, and rational $H>1/|Q|$. For a subbox $R$ put
+$D(R)=\int_R(H-V)$. Thus $D(Q)>0$. At step $j\ge1$ replace each
+retained $R$ by at least two pairwise disjoint closed rational boxes
+$R_i$ in its interior of diameter less than $2^{-j}$, missing the
+$j$-th zero set, with
+\[
+ D(R_i)>0,\qquad \sum_i D(R_i)>(1-2^{-j-1})D(R).
+\]
+A nonzero polynomial has a null zero set by induction on dimension
+and Fubini applied to its coefficients. To see existence, partition
+$R$ by a sufficiently fine rational grid, discarding cells meeting
+the boundary or zero set. Their union has volume tending to zero
+because the excluded set is closed and null. The integral of
+$|H-V|$ there tends to zero. Drop cells of nonpositive integral of
+$H-V$, and shrink the remaining cells slightly to make them disjoint.
+The grid can be chosen to force at least two cells since
+$D(R_i)\le H|R_i|$. The strict inequalities can be certified by
+approximations, and polynomial nonvanishing on a closed box by
+subdivision with interval bounds. Searching in parallel finds such
+a finite family.
+
+The nested unions have intersection of volume at least
+$D(Q)\prod_{j\ge1}(1-2^{-j-1})/H>0$. The branches have unique limits,
+with no isolated points and separated by disjoint boxes. At each
+limit $V\le H$ by lower semicontinuity and positive $D$ on the
+shrinking boxes. Following the first child at each step computes a
+point. If no exclusions are prescribed, use constant polynomials.
+\end{proof}
+
+\section{Proof of the conditional test}
+
+Write $\mathbb P_p$ for the product law of the letters. Condition on
+the entire class sequence, drawn with the induced product law. Take
+two independent letter sequences under this conditioning, using the
+probabilities $q_i$ at each position within its class. Their joint
+probability of a given common prefix $w$ after averaging over classes
+is $p_w q_w$. Each test in \cref{thm:conditional} requires a class
+with at least two letters, so $\sum_i p_i q_i<1$ and the infinite
+diagonal has probability zero.
+
+For a fixed measurable set $E$ of codes, let $\nu^E_{t,p}$ be the
+projection of $\mathbb P_p$ restricted to $E$, without normalization.
+Conditional Jensen bounds $\mathcal E_T(\nu^E_{t,p})$ by the mean
+band energy of the corresponding restricted conditional measures.
+Apply \eqref{eq:kernel} to those measures. The resulting integral is
+over the conditional pair just described, with both codes in $E$.
+One can integrate first in $t$ since for fixed $T$ the kernel is
+bounded. Group by the longest common prefix and use
+\cref{lem:pair} before taking absolute values of the individual
+parameter integrals.
+
+\subsection{Collision estimate}
+
+Work on a closed rational probability box $P$ in the open simplex,
+using all but one probability as coordinates. Choose rational
+$\beta>0$, an integer $M\ge\beta$ and $q_*<1$ with
+\[
+ \sup_{p\in P}\sum_i p_i q_i \lambda_i^{-1-\beta}<q_* .
+\]
+Take a rational open box $B$ with closure in $J$ and a nonnegative
+$C^M$ weight $W$ supported compactly in $B$, positive on a smaller
+box. We may use products of
+$\max(0,(x-a_1)(b_1-x))^{M+1}$ on rational intervals
+$[a_1,b_1]$ inside the respective sides of $B$.
+For the full code space use $A=\prod_{j=1}^l\lambda_{w_j}$ in
+\cref{lem:pair}. The probability of splitting immediately after $w$
+is at most $p_w q_w$. Consequently, uniformly for $p\in P$,
+\begin{equation}\label{eq:weighted}
+ \int W(t)\mathcal E_T(\nu_{t,p})\,dt
+ \le C T^{-\beta}\sum_{l\ge0}(1+l)^M q_*^l
+ \le C' T^{-\beta}.
+\end{equation}
+By strictness, every case of \eqref{eq:collision} is covered by
+such a choice with $\beta>2\sigma$ and $W(t)>0$.
+
+\subsection{Restricting by blocks}
+
+Fix a point of the strict entropy region and choose a length $b$
+witnessing $h(p)>L(t,p)$ in \eqref{eq:block}. For a sufficiently small
+parameter box $B$ and probability box $P$ about that point, choose
+positive rational numbers $A_w,Q_w$ for each word of length $b$ with
+\[
+ A_w<\min_{\overline B\times I}\partial_x f_{w,t}(x),\qquad
+ Q_w>\sup_P q_w .
+\]
+We can take rational $\beta>0$ small and rational $\theta<1$ close
+enough to one, with $\theta>0$, so that
+\begin{equation}\label{eq:moment}
+ Z_w=\frac{Q_w}{\theta A_w^{1+\beta}},\qquad
+ \sup_{p\in P}\sum_{|w|=b}p_w\log Z_w<0 .
+\end{equation}
+Indeed at the original point $\sum p_w\log q_w=-bh(p)$, and setting
+$Q_w=q_w$, taking $A_w$ equal to the exact derivative minimum and
+setting $\theta=1,\beta=0$
+gives strict negativity. Continuity allows the indicated perturbations.
+A Taylor expansion at zero of $u\mapsto Z_w^u$ on this finite list
+gives rationals $u>0$, $0<\kappa<1$ with
+$\sup_{p\in P}\sum p_w Z_w^u<\kappa$.
+
+Write the consecutive disjoint blocks of an address as $w_1,w_2,\ldots$.
+For $j\ge1$ let $E_j$ require $\prod_{i=1}^m Z_{w_i}\le1$ for
+every $m\ge j$. These sets are independent of the chosen $p\in P$.
+Independence of the blocks and Markov's inequality yield
+\begin{equation}\label{eq:bad}
+ \mathbb P_p(E_j^c)\le\sum_{m\ge j}\kappa^m
+ =\frac{\kappa^j}{1-\kappa}.
+\end{equation}
+For a prefix $v$ of length $l=mb+k$, $0\le k<b$, that can occur
+in $E_j$, if $m\ge j$ use $A=a^k\prod_{i=1}^m A_{w_i}$ in
+\cref{lem:pair}. By the chain rule and the restriction,
+\[
+ q_v A^{-1-\beta}\le a^{-b(1+\beta)}\theta^m .
+\]
+When $m<j$, instead take $A=a^l$ and use
+$q_v A^{-1-\beta}\le a^{-bj(1+\beta)}$.
+Multiplying by $p_v$ and summing over prefixes, then over their
+lengths, proves for some $D>1$
+\begin{equation}\label{eq:restricted}
+ \int W(t)\mathcal E_T(\nu^{E_j}_{t,p})\,dt
+ \le C D^j T^{-\beta}\qquad (p\in P).
+\end{equation}
+In fact the first $bj$ levels cost at most
+$(1+bj)^{M+1}a^{-bj(1+\beta)}$ and the remaining series is bounded
+by a constant times $\sum_m(1+m)^M\theta^m$.
+
+\subsection{One parameter for all the weights}
+
+Denote the band energy in either \eqref{eq:weighted} or
+\eqref{eq:restricted} by $F_T(t,p)$, taking $D^j=1$ for the first
+case. Use $T=2^k$, $k\ge1$. Replace an address by its first $N$
+letters with terminal $0$ and enforce the restrictions only through
+the complete blocks in this prefix. Write $F_{T,N}$ for the resulting
+band energy. The Fourier transform changes by at most
+$2T\rho^N+\kappa^{\lfloor N/b\rfloor+1}/(1-\kappa)$, using
+\eqref{eq:bad} for any omitted tests. Omit the second term for the
+full space. The transforms have modulus at most one. Integration over
+the band thus gives
+\[
+ |F_{T,N}-F_T|\le C(T^2\rho^N+T\kappa^{\lfloor N/b\rfloor})
+ \le C' T^{-2-\beta}
+\]
+when $N$ is a sufficiently large integer multiple of $k$.
+For fixed $t$ the approximant is a nonnegative polynomial of degree
+at most $2N$ in each probability coordinate. Applying \cref{lem:poly}
+to the approximant, then using the error bound and integrating,
+we obtain for $h_0=\dim P$
+\begin{equation}\label{eq:sup}
+ \int W(t)\sup_{p\in P} F_T(t,p)\,dt
+ \le C D^j(1+k)^{h_0} 2^{-k\beta}.
+\end{equation}
+
+For the collision test, sum the nonnegative integrands of
+\eqref{eq:sup} over $k$ with weights $2^{2k\tau}$ for rationals
+$0<\tau<\beta/2$. We can take $\tau>\sigma$ in every strict case.
+For the entropy test sum over $k,j$ with weights $(2D)^{-j}$.
+These series have finite integrals. At a point of finiteness with
+$W(t)>0$, the first series gives the asserted Sobolev conclusion.
+For the second, each $\nu^{E_j}_{t,p}$ has a density of $L^2$ norm
+at most $C_t(2D)^{j/2}$, including the bounded low frequencies.
+The measures increase to $\nu_{t,p}$ by \eqref{eq:bad}. The
+differences of successive densities have $L^1$ norms bounded by
+$C\kappa^j$ and $L^2$ norms at most $C_t'(2D)^{j/2}$. For small
+$\alpha_0>0$ we have
+$\kappa^{1-\alpha_0}(2D)^{\alpha_0/2}<1$.
+Interpolation gives summable norms in $L^v$ with
+$1/v=1-\alpha_0/2$, proving the second conclusion.
+
+Take all the above choices from countable rational data, with rational
+strict margins, so that the boxes where $W$ is positive and the
+probability boxes cover every strict case. This proves simultaneous
+almost-everywhere validity. To apply \cref{lem:select} in the
+computable case, certify the strict bounds by interval subdivision
+on compact boxes, including the extrema in \eqref{eq:moment}.
+Run the searches in parallel and insert zero series at stages with
+no new certificate. One may use a rational upper bound for $D$
+and for every prefactor in \eqref{eq:sup}, by \cref{lem:pair} and
+the displayed geometric sums. These sums, with at most polynomial
+factors in their indices, give effective integral tails.
+
+For fixed $k,j$ the supremum defining the integrand in
+\eqref{eq:sup} is continuous and computable by the uniform approximation
+just used, increasing $N$ as necessary. Finite restrictions are decidable
+even at equality by raising the products to a common positive integer
+power clearing the denominator of $\beta$. The finite Fourier sums
+and their derivatives on the compact boxes and frequency band have
+computable bounds by the chain rule. Thus rational meshes compute
+the integrals and suprema of the approximants to any precision,
+including integrals on rational subboxes. This verifies the remaining
+hypotheses of \cref{lem:select} and completes the proof of
+\cref{thm:conditional}.
+
+\begin{remark}\label{rem:finite}
+A finite sufficient test for \eqref{eq:trans} is available.
+Truncate each address of length at least $n$ after $n$ letters with
+terminal zero. The error in its value is at most $\rho^n$. If $B_1$
+bounds first coordinate derivatives of tails, the derivative error is
+at most $B_1\rho^n+C n\rho^{n-1}$. Indeed after $j$ common maps
+applied from the inside the value error is at most $\rho^j$, and
+the derivative error obeys $d_{j+1}\le\rho d_j+C\rho^j$ by the
+chain rule, with $C$ obtained from $B_1$ and second derivatives.
+Check each truncated pair on $\overline J$ with $\delta$ increased
+by $2\rho^n$ and $\gamma$ increased by twice the derivative error.
+Check shorter pairs directly with the terminal varying over $I$.
+These finitely many sufficient inequalities can be verified by
+subdivision when they hold with strict margins.
+\end{remark}
+
+\section{Three generators}
+
+\subsection{The transverse pair}
+
+For \eqref{eq:three} the lower derivative bounds are $0.63,0.63,0.97$,
+since $s/1.01^2>0.97$. We may take any rational $\rho$ between
+$\max(s,0.64)$ and one. All maps preserve $I$. Compare only pairs
+whose occurrences of digit $2$ occupy the same positions.
+For every tail value $Y$ the following estimate holds, with a prime
+denoting differentiation in $t$,
+\begin{equation}\label{eq:phi}
+ 0\le -t\log(1/t)Y'\le \Phi(Y),\qquad
+ \Phi(y)=-(1-y)\log(1-y),\quad \Phi(1)=0 .
+\end{equation}
+Start with a constant terminal. The induction for digit $1$ uses
+$\Phi(f_1(y))=t\Phi(y)+t(1-y)\log(1/t)$.
+For $f=f_0$ or $f_2$, concavity of $\Phi$ and of $f$, together with
+$f(0)=0$ and $0\le f(y)\le y$, gives
+$\Phi(f(y))\ge(f(y)/y)\Phi(y)\ge f'(y)\Phi(y)$ for $y>0$ and the
+endpoint by continuity. This proves \eqref{eq:phi}, also for infinite
+addresses by the derivative convergence in \cref{lem:pair}.
+
+At the split we may write $S=1-t+tX-rY$ with $X,Y$ tail values.
+If $S\le\delta=0.001$, put $z=1-Y$. Then
+$tX+rz\le r+t-1+\delta$. By \eqref{eq:phi},
+\begin{align*}
+ S'&\le -1+X+\frac{r\Phi(Y)}{t\log(1/t)}\\
+ &\le\frac{r-1+\delta}{t}+
+   \frac rt\left(\frac{z\log(1/z)}{\log(1/t)}-z\right)\\
+ &\le-\frac{0.359}{0.64}+\frac{0.64}{\mathrm e\log(1/0.64)}
+ <-0.005 .
+\end{align*}
+The parenthesis is maximal at $z=t/\mathrm e$. The last inequality
+uses $\mathrm e>2.7$ and $\log(1/0.64)>0.43$, the latter following
+from $\log x\ge 2(x-1)/(x+1)$ for $x\ge1$. This verifies
+\eqref{eq:trans} and gives \eqref{eq:three-test} by
+\cref{thm:conditional}. For the uniform vector and $\sigma=1/8$
+the left side is
+$(0.63^{-5/4}+0.97^{-5/4})/3<1$, since the summands in the numerator
+are less than $1.8$ and $1.05$, respectively, by fourth powers.
+
+\subsection{Two independent ratios}
+
+We choose $r,s$ to arrange \eqref{eq:gaps}. Put
+$c=rs$, $d_0=rs^2$, so $r=c^2/d_0$ and $s=d_0/c$. Start with a closed
+rational rectangle with nonempty interior in the open region of
+$(c,d_0)$ defined by the desired ranges of $r,s$. Both coordinates
+lie in $(1/2,0.64)$.
+
+In any open subinterval of $(1/2,1)$ there are roots, with $m$
+arbitrarily large, of
+\begin{equation}\label{eq:poly}
+ P(z)=1-\sum_{i=1}^m b_i z^i,\qquad
+ b_i\in\{0,1\},\quad b_m=1 .
+\end{equation}
+To see this, fix $z$ in the interval and expand $1$ in powers $z^i$
+with digits zero and one. If the positive residual before step $i$
+is at most $z^i/(1-z)$, choose zero when it is at most
+$z^{i+1}/(1-z)$ and one otherwise. Since $z>1/2$, this leaves a
+positive residual at most $z^{i+1}/(1-z)$. The rule starts at $i=1$
+and produces infinitely many ones. Truncate at those ones. The
+partial sums at $z$ are below one and at any larger argument less
+than one they eventually exceed one. The resulting roots approach
+$z$ from above. Roots with at least two ones can be enumerated and
+computed by monotonicity and bisection.
+
+For $h=1,2$, take blocks $0\,2^h$ and $2^h\,0$, where $2^h$ denotes
+$h$ copies of symbol $2$. The unnormalized matrices are lower
+triangular, with common diagonal $(z,1)$ for $z=rs^h$. Their lower
+left entries are respectively $B_h$ and $rB_h$, where
+$B_h=100^{-1}\sum_{j=0}^{h-1}s^j$. In a product of $m+1$ blocks
+these entries are weighted by $z$ to the number of blocks to their
+right. By taking opposite choices on the rightmost block, reversing
+them at positions with $b_i=1$ counted from the right with index
+starting at zero, and equal choices elsewhere, two words of length
+$n_0=(h+1)(m+1)$ give lower left difference $(1-r)B_h P(z)$.
+Normalization multiplies it by $z^{-(m+1)/2}$.
+Pad the words to any length $n\ge n_0$ with common initial zeros.
+If $z_*$ is the chosen root in the coordinate interval, both errors
+in \eqref{eq:gaps} are at most $100^n|z-z_*|$. Indeed
+$|P'|\le(1-0.64)^{-2}<8$ on this interval,
+$z^{-(m+1)/2}\le 2^{n/2}$, and each lifted generator and inverse
+has norm less than $4$ by the sum of squares of its entries. The
+padding and then the relative product each cost at most $4^n$.
+
+We construct algebraically independent $c,d_0$ by nested rectangles.
+Start with an interior root in one coordinate, called active, of
+associated length $n_1$. At step $j$ consider the $j$-th nonzero
+integer polynomial in two variables in a fixed enumeration.
+Choose an interior root in the other coordinate, of length
+$n_{j+1}>n_j$, at which this integer polynomial as a polynomial in
+the active variable is not identically zero. Only finitely many
+other-coordinate values are excluded. Restrict the active variable
+to distance less than
+\[
+ \min_{n_j\le n<n_{j+1}} 100^{-n}\epsilon_n
+\]
+from its current root, moving it slightly if necessary to make the
+integer polynomial nonzero. Choose a closed rational subrectangle
+in the previous interior, of diameter below $2^{-j}$, throughout
+which both strict requirements hold, with the newly chosen root
+interior in its coordinate interval. Switch the roles of the
+coordinates. These choices exist by continuity and can be found by
+parallel searches over roots and rectangles with strict interval
+certificates. The limit is computable and algebraically independent.
+The intervals of lengths $[n_j,n_{j+1})$ cover every $n\ge n_1$,
+as required.
+
+\subsection{Freeness and stationarity}
+
+Put $R=1/r$ and $U=1/s$. They are algebraically independent by the
+rational inverse formulas. For a word $w$ on $0,2$ having $a_0$
+zeros and $a_2$ twos, reciprocal coordinates give
+\begin{equation}\label{eq:recip}
+ \frac1{f_w(1)}=R^{a_0}U^{a_2}
+       +\frac1{100}\sum_{j=1}^{a_2}R^{i_j}U^j ,
+\end{equation}
+where $i_j$ counts zeros preceding the $j$-th two. Indeed the
+reciprocal maps are $y\mapsto Ry$ and $y\mapsto Uy+U/100$.
+The unique monomial of highest total degree gives both counts,
+since a coinciding last term only increases its coefficient.
+Subtracting the initial product then gives every $i_j$. Thus the
+values at $1$ distinguish these words.
+
+An identity between word maps as functions of $t$ would persist
+on $I$ at $t=0$ by clearing denominators. There $f_1$ is constant
+one. A word containing $1$ is constant and a word without it is
+nonconstant. If both contain $1$, \eqref{eq:recip} gives equality of
+the two prefixes preceding the first $1$. Cancel the common prefix
+including that $1$ for $t$ in the original interval, and repeat.
+Consequently distinct words cannot agree identically. For each pair
+one can effectively find a nonzero polynomial in $t$ among the
+coefficients in $x$ of the cross-multiplied difference, by searching
+for a coefficient strictly separated from zero. Use these exclusions
+in \cref{lem:select}. They also remove only a null set.
+
+The diagonal generator is proximal. A finite invariant set for it
+is contained in $\{0,\infty\}$, and $f_1$ takes $0$ out of that
+set of two points while $f_2$ takes $\infty$ out. This gives strong
+irreducibility. Every finite real $x$ enters $I$ under $f_1 f_0^N$
+for sufficiently large $N$, and $\infty$ first becomes finite under
+$f_2$. Every word preimage of $I$ contains $I$. Stationarity at
+the word length forces each such preimage to have the same mass as
+$I$, since every word has positive weight. Their countable union is
+the projective line, so $I$ has full mass. The coding law is stationary
+by conditioning on the first letter. Contraction gives uniqueness on
+$I$ by testing stationarity at length $n$ against continuous functions
+and using the bound $\rho^n$ on image diameters. Angular Lebesgue
+measure on this chart is equivalent to $dx$ on $I$. This proves
+\cref{thm:three}.
+
+\section{Uniformity for every binary sequence}
+
+We prove \cref{thm:lists}. Work on the larger parameter box
+$J=(1/5,3/5)^{d-2}$ and put $D=[1/4,1/2]^{d-2}$. Every map in the
+two lists sends $I$ into $I$, with
+\[
+ a=0.249\le\partial_x f_{i,j}\le\rho=1/4 ,
+\]
+since $4/(4+1/200)^2>0.249$. Regard the list index as the class of
+a labeled digit. The same map may carry two labels. All that matters
+in comparing two words with the same list sequence is the first
+differing digit. If these digits are $0$ and $1$, the absolute
+difference of the two values after removal of the common prefix
+is at least $1/2-1/200-1/4>1/5$. Otherwise choose one of the
+differing digits $i\ge2$. Every finite tail has derivative in
+$[0,4/3]$ in the coordinate $c_i$, by the geometric series with
+ratio $1/4$. The difference, ordered with digit $i$ first, has
+derivative at least $1-(1/4)(4/3)=2/3$. Hence
+\cref{lem:pair} applies to each finite comparison.
+
+\subsection{A supremum over terminal points}
+
+Take $T=2^k$, $k\ge1$, and $n=\lceil k/2\rceil$. Fix a list prefix
+$w\in\{0,1\}^n$. For a digit word $v$ of length $n$ let $F_v$
+be its composition using these lists, and write
+\[
+ \Psi_w(\mathbf c,p,y,\xi)=\sum_{|v|=n}p_v e^{-i\xi F_v(y)} .
+\]
+Work on a closed rational box $P$ in probability coordinates,
+solving for one probability which stays positive. The other intervals
+may include zero as a left endpoint. Fix rationals $\beta>1/2$ and
+$q_*$ with
+\begin{equation}\label{eq:qstar}
+ \sup_{p\in P}\sum_i p_i^2 < q_* < a^{1+\beta}.
+\end{equation}
+Such boxes cover relative neighborhoods even at the boundary
+of the simplex wherever the strict condition holds. For an integer
+$M\ge\beta$ choose a nonnegative $C^M$ weight compactly supported
+in $J$ and at least one on $D$, by scaling a product of the weights
+used in \eqref{eq:weighted}. We claim, uniformly for $p\in P$,
+$y\in I$ and $w$, that
+\begin{equation}\label{eq:terminal}
+ \int_D\int_{T\le|\xi|\le2T}
+ \left(|\Psi_w|^2+|\partial_y\Psi_w|^2\right)\,d\xi\,d\mathbf c
+ \le C(1+n)^M T^{-\beta}.
+\end{equation}
+For the first term use \eqref{eq:kernel} for the finite distribution.
+The diagonal costs at most $CTq_*^n$. For a split after $l<n$
+letters use $A=a^l$ in \cref{lem:pair}. The probability of a common
+prefix of length $l$ is at most $q_*^l$. Thus the other terms are
+bounded by
+\[
+ C T^{-\beta}\sum_{l=0}^{n-1}(1+l)^M(q_* a^{-1-\beta})^l .
+\]
+This is at most $C'T^{-\beta}$, and $Tq_*^n\le T^{-\beta}$ since
+$T\rho^n\le1$.
+
+For the derivative term, factor out $-i\xi\rho^n$ and use the same
+estimate with the weights $p_v$ multiplied by
+$\partial_y F_v(y)/\rho^n$. The factored modulus is at most two on
+the band. The multipliers lie in $[0,1]$ and their derivatives of
+order $j$ in the selected coordinate are bounded by $C_j(1+n)^j$.
+Indeed their logarithmic derivatives of each positive order are
+bounded by $C_j n$ by the chain rule as in \eqref{eq:distortion}.
+In each pair integral the product of two multipliers is part of
+the amplitude in \cref{lem:pair}. The product rule costs at most
+$C(1+n)^M$ in the required coordinate, proving \eqref{eq:terminal}.
+Only pure derivatives in that coordinate are used in the proof of
+\cref{lem:pair}.
+
+For any differentiable $g:I\to\mathbb C$ with continuous derivative,
+\[
+ \sup_I |g|^2\le2\int_I(|g|^2+|g'|^2)\,dy
+\]
+by the fundamental theorem of calculus and Cauchy--Schwarz.
+The full Fourier transform at fixed $e$ is the average of $\Psi_{e|n}$
+in $y$ against the tail distribution by independence of the digits.
+Set
+\[
+ E_k(\mathbf c;P)=\sum_{w\in\{0,1\}^n}
+ \int_{T\le|\xi|\le2T}\int_P\int_I
+   (|\Psi_w|^2+|\partial_y\Psi_w|^2)\,dy\,d\tau_P(p)\,d\xi .
+\]
+The integrands in probability coordinates have degree at most $2n$
+in each coordinate. The terminal supremum and \cref{lem:poly} give
+\begin{align}
+ \mathcal E_T(\nu_{e,p}) &\le 2(4n+1)^{d-1}E_k(\mathbf c;P)
+       &&(p\in P),\label{eq:terminal-sup}\\
+ \int_D E_k(\mathbf c;P)\,d\mathbf c
+ &\le C'(1+k)^M 2^{-k(\beta-1/2)} . \label{eq:list-mean}
+\end{align}
+Here \eqref{eq:list-mean} follows from \eqref{eq:terminal} and
+$2^n\le2\sqrt T$. The exponent $1/2$ accounts for all possible list
+prefixes. There is no cost for counting the possible tails.
+
+Sum the right side of \eqref{eq:terminal-sup} with weights
+$2^{2k\tau}$ for rational $0<2\tau<\beta-1/2$.
+The integral tails are effectively bounded by \eqref{eq:list-mean}.
+Finite terms have computable integrals by the cosine substitution
+and finite quadrature as before. Enumerate all boxes and strict
+rational tests \eqref{eq:qstar} with these $\tau$, inserting zero
+terms if needed. Since \eqref{eq:lists-test} allows
+$\beta>1/2+2\sigma$ and $\tau>\sigma$, \cref{lem:select} gives the
+required simultaneous bounds on the interior of $D$. Jensen's
+inequality on each band gives the same bounds for mixtures over $e$.
+
+\subsection{Word relations and gaps for the two lists}
+
+The numbers $1,\alpha,\eta$ are rationally independent. Indeed, in
+an integer relation truncate at $m_j$. The truncated sum is a multiple
+of $4^{-m_j}$ while the remaining sum is $O(4^{-m_{j+1}})$, so the
+truncated sum must vanish for all sufficiently large $j$.
+Subtracting successive truncations of each parity forces both
+nonconstant coefficients to vanish, and then the constant one.
+
+Identify the duplicate maps at digits $i\ge3$. Distinct words
+on the remaining $d+3$ symbols cannot agree identically in the
+parameters. To prove this, substitute $c_i=z_i U$ for $i\ge2$
+with arbitrary positive $z_i$, put $x=U^2$ and let $U\to+\infty$.
+This specialization of a rational identity is valid by clearing
+denominators. Set $z_0=z_1=0$. Write $b_j$ for the constant part of
+the translation of an affine letter in position $j$, so that
+$b_j$ is one of $0,1/2,\alpha/2,(1+\eta)/2$, and it is zero at
+digits $i\ge2$. A purely affine word of length $l$ with digits $i_j$
+gives
+\[
+ 4^{-l}U^2+U\sum_{j=1}^l 4^{1-j}z_{i_j}
+          +\sum_{j=1}^l 4^{1-j} b_j .
+\]
+Every suffix applied to $U^2$ diverges positively, by induction.
+The nonlinear map sends such an input to $z_2 U+200+o(1)$.
+Thus if the first nonlinear letter is at position $l$ the expansion is
+\[
+ U\sum_{j=1}^l4^{1-j}z_{i_j}
+ +\sum_{j<l}4^{1-j} b_j+200\cdot4^{1-l}+o(1).
+\]
+The quadratic term distinguishes the types and gives the affine
+length. Each coefficient of $z_i$ determines the positions of that
+digit in the sum by uniqueness of finite base-four expansions with
+digits zero and one. In the nonlinear case the largest position
+so detected is $l$, since its digit is $2$. After subtracting the
+known $200$ term when present, rational independence separates the
+constant coefficients of $1,\alpha,\eta$. These determine the
+positions of all digits $1$, the shifted zeros and the shifted ones,
+respectively. The other undecoded letters are unshifted zeros.
+This recovers the entire word in the affine case and the entire
+prefix through the first nonlinear map otherwise. Cancel the common
+invertible prefix and repeat. As for \cref{thm:three}, we can therefore
+exclude a nonzero polynomial for each pair in \cref{lem:select}.
+
+Given $m_{j-1}<n\le m_j$ with $j\ge2$, use whichever of $\alpha,\eta$
+contains exponent $m_{j+1}$. Denote it by $\zeta$ and truncate it to
+exponents strictly less than $n$ to obtain $\zeta_n$. The first
+omitted exponent is $m_{j+1}$, so
+$0<\zeta-\zeta_n\le(4/3)4^{-m_{j+1}}$.
+Start one word with the shifted zero if $\zeta=\alpha$ or the
+shifted one if $\zeta=\eta$, and follow it by $n-1$ unshifted
+zeros. Start the second word with the corresponding unshifted digit.
+Use unshifted ones at positions $m_i+1$ for each exponent included
+in $\zeta_n$, and unshifted zeros elsewhere in its tail.
+The maps have common slope $4^{-n}$ and translation difference
+$(\zeta-\zeta_n)/2$. The determinant-one lift with translation $b$ is
+$2^n\left(\begin{smallmatrix}4^{-n}&b\\0&1\end{smallmatrix}\right)$.
+The two norms in \eqref{eq:gaps} are respectively $2^n$ and $4^n$
+times the translation difference. Both are below
+$\epsilon_{m_j}\le\epsilon_n$ by \eqref{eq:sparse}.
+
+The two unshifted affine maps at digits $0,1$ have only the periodic
+points $\{0,\infty\}$ and $\{2/3,\infty\}$ respectively. The nonlinear
+map moves $\infty$ to a finite point, and the first affine map is
+proximal. This proves strong irreducibility and proximality.
+For independent identically distributed lists and independent digits
+the coding law is stationary by conditioning on the first pair.
+If the two lists and all digits have positive weights, iterating the
+map $x\mapsto 1/2+x/4$ takes any finite point into $I$, and the
+nonlinear map first takes $\infty$ to a finite point. The preimage
+argument and contraction used for \cref{thm:three} give uniqueness.
+This completes the proof of \cref{thm:lists}.
+
+\section*{Open problems}
+Can the three-generator example be reduced to two generators?
+The two independent ratios used for small gaps come from maps
+sharing a fixed point, and the third map breaks that invariance.
+
+Can one replace the conditional entropy in \cref{thm:conditional}
+by the full entropy for strongly irreducible free semigroups?
+The present estimate discards
+the randomness of the entire sequence of classes.
+
+Does the uniform conclusion in \cref{thm:lists} hold with a smaller
+exponent than $3/2+2\sigma$? Counting all list prefixes separately
+costs the term $1/2$, even when different prefixes give similar
+Fourier energies.
+
+Can one exhibit a parameter given by a simple series for which
+\eqref{eq:three-test} holds and the associated density has the
+asserted regularity? Our computation of $t$ uses successive
+comparisons of integrals over parameter boxes.
+
+Can the conditional method treat examples with no common contracting
+interval? Both the terminal estimate and the control of parameter
+derivatives currently use uniform contraction on such an interval.
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak furstenberg-\allowbreak measures-\allowbreak with-\allowbreak densities-\allowbreak and-\allowbreak small-\allowbreak product-\allowbreak gaps}.\par}
+
+\section*{Acknowledgments}
+
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the variants of the proof, the calculations and the objections raised in the reviews, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). J.~Paik received no funding for this work.
+
+\section*{Declaration of competing interest}
+
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper is part of a research project on AI systems working on open problems in mathematics. J.~Paik contributed substantially to the methodology of this work, including the formulation of the problem and the choice of proof strategies. Y.~Shmalo chose the project, its goals and its list of problems, and directed the work of the agents. The question of absolute continuity of Furstenberg measures without exponential separation comes from the work of Hochman and Solomyak~\cite{HS} and of Kittle~\cite{K}; the construction of super-exponentially close products follows the ideas of Baker~\cite{Ba} and of B\'ar\'any and K\"aenm\"aki~\cite{BK} for similarities, and the parameter estimates follow Peres and Schlag~\cite{PS}. Results known before this work are those cited. The construction combining effective simultaneous density estimates with prescribed gaps and its proof are new.
+
+The agents were connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and worked inside the Brain framework~\cite{BrainFramework}, which kept the arguments, the variants of the proof and the objections raised in the reviews. Two OpenAI Codex agents (GPT-6.3) at the Ultra reasoning setting wrote the final proof: one developed the conditional estimates and the three-generator example and wrote the joint presentation, and the other, working independently, developed the uniform estimates for binary sequences and the second family of maps. Each checked the other's manuscript line by line until both accepted the present text. No proof assistant was used. The authors directed and authorized the release of this paper, stand behind every mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{BK} B.~B\'ar\'any and A.~K\"aenm\"aki, \emph{Super-exponential condensation without exact overlaps}, Adv. Math. \textbf{379} (2021), 107549. \href{https://doi.org/10.1016/j.aim.2020.107549}{doi:10.1016/j.aim.2020.107549}.
+\bibitem{Ba} S.~Baker, \emph{Iterated function systems with super-exponentially close cylinders}, Adv. Math. \textbf{379} (2021), 107548. \href{https://doi.org/10.1016/j.aim.2020.107548}{doi:10.1016/j.aim.2020.107548}.
+\bibitem{B} J. Bourgain, \href{https://doi.org/10.1007/978-3-642-29849-3_7}{Finitely supported measures on $\mathrm{SL}_2(\mathbb R)$ which are absolutely continuous at infinity}, in Geometric Aspects of Functional Analysis, Lecture Notes in Math. 2050, Springer, 2012, 133--141.
+\bibitem{BV} E. Breuillard and P. P. Varj\'u, \href{https://arxiv.org/abs/1510.04043}{Entropy of Bernoulli convolutions and uniform exponential growth for linear groups}, J. Anal. Math. 140 (2020), 443--481.
+\bibitem{F} H. Furstenberg, \href{https://doi.org/10.1090/S0002-9947-1963-0163345-0}{Noncommuting random products}, Trans. Amer. Math. Soc. 108 (1963), 377--428.
+\bibitem{HS} M.~Hochman and B.~Solomyak, \emph{On the dimension of Furstenberg measure for
+$\mathrm{SL}_2(\mathbb R)$ random matrix products}, Invent. Math. \textbf{210} (2017), 815--875.
+arXiv:1610.02641.
+\bibitem{H} M.~Hochman, \emph{On self-similar sets with overlaps and inverse theorems for entropy},
+Ann. of Math. (2) \textbf{180} (2014), 773--822. arXiv:1212.1873.
+\bibitem{KK} S. Kittle and C. Kogler, \href{https://arxiv.org/abs/2501.05395}{Entropy theory for random walks on Lie groups}, J. Theoret. Probab. 39 (2026), Paper No. 13.
+\bibitem{K} S. Kittle, \href{https://doi.org/10.1112/plms.70072}{Absolutely continuous Furstenberg measures}, Proc. London Math. Soc. (3) \textbf{131} (2025), e70072.
+\bibitem{Lq} F. Lequen, \href{https://doi.org/10.1007/s10711-025-00999-3}{Absolutely continuous Furstenberg measures for finitely-supported random walks}, Geom. Dedicata 219 (2025), Paper No. 36.
+\bibitem{PSh} J.~Paik and Y.~Shmalo, \emph{Reverse information and absolute continuity of Furstenberg measures on the projective line}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25153963}{doi:10.5281/zenodo.25153963}.
+\bibitem{PS} Y.~Peres and W.~Schlag, \emph{Smoothness of projections, Bernoulli convolutions, and the dimension of exceptions}, Duke Math. J. \textbf{102} (2000), 193--251. \href{https://doi.org/10.1215/S0012-7094-00-10222-0}{doi:10.1215/S0012-7094-00-10222-0}.
+\bibitem{V} P. P. Varj\'u, \href{https://arxiv.org/abs/1602.00261}{Absolute continuity of Bernoulli convolutions for algebraic parameters}, J. Amer. Math. Soc. 32 (2019), 351--397.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
